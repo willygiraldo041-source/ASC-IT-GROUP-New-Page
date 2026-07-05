@@ -78,6 +78,24 @@ export const POST_BY_SLUG_QUERY = groq`*[_type == "blogPost" && slug.current == 
   }
 }`
 
+// Get post metadata by slug (no language filter — used only for generateMetadata)
+export const POST_METADATA_QUERY = groq`*[_type == "blogPost" && slug.current == $slug][0] {
+  title,
+  excerpt,
+  publishedAt,
+  language,
+  seo {
+    metaTitle,
+    metaDescription,
+    ogImage {
+      asset->{ _id, url }
+    }
+  },
+  mainImage {
+    asset->{ _id, url }
+  }
+}`
+
 // Get all categories
 export const CATEGORIES_QUERY = groq`*[_type == "category"] | order(title asc) {
   _id,
