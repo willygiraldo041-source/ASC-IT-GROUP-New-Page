@@ -71,7 +71,6 @@
     "subtitle": "Detectamos, fortalecemos e implementamos sistemas de defensa inteligentes.",
     "description": "En ASC IT GROUP ofrecemos soluciones de ciberseguridad e innovación tecnológica diseñadas para proteger tu información y garantizar la continuidad de tu negocio.",
     "tagline": "Expertos en pentesting, Ciberseguridad y consultoría para tu empresa.",
-    "locations": "🇨🇴 Bogotá · 🇪🇸 Valladolid",
     "cta": {
       "primary": "Nuestros Servicios",
       "secondary": "¿Quiénes Somos?"
@@ -196,7 +195,7 @@
     },
     "presence": {
       "title": "Presencia internacional",
-      "description": "Operamos desde dos sedes para acompañar a nuestros clientes a ambos lados del Atlántico: Bogotá (Colombia) como centro de operaciones para Latinoamérica y Valladolid (España) para dar servicio a empresas en Europa. Dondequiera que estés, protegemos tu negocio con los mismos estándares."
+      "description": "Oficinas en Colombia y España para acompañar a empresas en Latinoamérica y Europa."
     }
   },
   "legalNotice": {

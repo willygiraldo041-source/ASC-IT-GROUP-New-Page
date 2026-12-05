@@ -292,6 +292,9 @@ main (protegida)
 - [x] **ES-01-T08** · Fuente única `src/lib/offices.ts` reutilizada en footer/contacto/about/SEO
 - [x] **ES-01-T09** · `pnpm build` OK + prueba local `pnpm dev` (rutas 200, sin errores i18n)
 - [ ] **ES-01-T10** · **Pendiente del usuario:** la firma legal española entrega Razón social, NIF/CIF y Registro Mercantil → rellenar placeholders en `legal-notice/LegalNoticeClient.tsx`
+- [x] **ES-01-T11** · **Fix post-deploy:** las claves i18n salían literales en producción. Causa: el `LanguageContext` hace `fetch('/messages/*.json')` en runtime → se sirve desde `public/messages/`, pero las claves nuevas solo se habían añadido a `frontend/messages/` (que usa next-intl). Corregido añadiéndolas a `public/messages/{es,en}.json`. Emojis de bandera 🇨🇴/🇪🇸 (se veían "CO"/"ES" en Windows) → nuevo componente SVG `ui/Flag.tsx`. Layout de "Presencia internacional" centrado + dirección como enlace a Maps.
+
+> **Lección (para futuras claves i18n):** toda clave nueva debe ir a `frontend/public/messages/{es,en}.json` (fuente que el navegador descarga en runtime). Mantener `frontend/messages/` sincronizado para next-intl.
 
 ---
 
@@ -312,4 +315,5 @@ main (protegida)
 | 2026-07-05 | B-01 (blog) | Diagnóstico del bug "No hay posts": no era código — deploy `1f8424e` verificado OK, datos publicados, query correcta. Causa raíz = CORS: faltaba `www.ascitgroup.com`/`ascitgroup.com` en CORS Origins de Sanity `4z0gk085`. Usuario los agregó (credentials OFF) → 2 posts visibles sin redeploy. **Épica B-01 CERRADA ✅** T05/T06 (Vercel Analytics 404, CSP Cloudflare Insights) quedan pendientes | — |
 | 2026-12-05 | SEO-02 (fix hreflang /en 404) | T01–T04 completadas: eliminados hreflang `xhtml:link` del sitemap y `alternates.languages`/`SEOConfig.languages` en metadata y páginas. `pnpm build` OK. Merge `--no-ff` a `main` (`0b53eb6`) + push → deploy Cloudflare automático. **Épica SEO-02 CERRADA ✅** T05 pendiente del usuario: reenviar sitemap en Search Console. (PR no formal: `gh` CLI no instalado, merge directo por Git.) | fix/seo-hreflang-en-404 → main |
 | 2026-12-05 | ES-01 (presencia España) | T01–T09 completadas: oficina Valladolid 🇪🇸 + Bogotá 🇨🇴 en footer, sección Contacto ("Nuestras oficinas"), página Nosotros ("Presencia internacional"), hero y JSON-LD (2 `PostalAddress`). Nueva página `/legal-notice` (LSSI) con placeholders. Traducciones ES/EN. `src/lib/offices.ts` como fuente única. `pnpm build` OK + `pnpm dev` 200 sin errores. **Épica ES-01 CERRADA ✅** T10 pendiente del usuario: datos legales de la firma española para rellenar placeholders. | feat/oficina-espana → main |
+| 2026-12-05 | ES-01 (fix i18n + banderas) | T11: claves i18n salían literales en prod → causa: se editó `frontend/messages/` pero el runtime sirve `public/messages/` (fetch del `LanguageContext`). Añadidas a `public/messages/{es,en}.json`. Banderas emoji "CO/ES" en Windows → componente SVG `ui/Flag.tsx`. Layout "Presencia internacional" centrado + dirección enlace a Maps. `pnpm build` OK, banderas SVG y claves verificadas en `out/`. | fix/oficinas-i18n-banderas → main |
 

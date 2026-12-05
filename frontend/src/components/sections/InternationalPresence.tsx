@@ -2,6 +2,7 @@
 
 import { MapPin, Phone, Navigation } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
+import { Flag } from '@/components/ui/Flag'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { OFFICES } from '@/lib/offices'
 
@@ -14,9 +15,9 @@ export function InternationalPresence() {
   const { t } = useLanguage()
 
   return (
-    <section className="py-20">
+    <section className="pb-20 pt-8">
       <Container>
-        <div className="mx-auto max-w-4xl text-center">
+        <div className="mx-auto max-w-3xl text-center">
           <h2 className="mb-4 text-3xl font-bold md:text-4xl">
             {t('offices.presence.title')}
           </h2>
@@ -25,16 +26,14 @@ export function InternationalPresence() {
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+        <div className="mx-auto grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2">
           {OFFICES.map((office) => (
             <div
               key={office.key}
-              className="rounded-2xl border border-white/5 bg-gradient-to-b from-white/5 to-transparent p-6 backdrop-blur-sm transition-all duration-300 hover:border-primary/30"
+              className="rounded-2xl border border-white/5 bg-gradient-to-b from-white/5 to-transparent p-6 backdrop-blur-sm transition-all duration-300 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/10"
             >
               <div className="mb-4 flex items-center gap-3">
-                <span className="text-3xl" aria-hidden>
-                  {office.flag}
-                </span>
+                <Flag country={office.countryCode} className="h-8 w-12" />
                 <div>
                   <div className="text-lg font-semibold">
                     {t(`offices.${office.key}.city`)}
@@ -46,10 +45,15 @@ export function InternationalPresence() {
               </div>
 
               <div className="space-y-3 text-sm">
-                <div className="flex items-start gap-3 text-foreground/70">
+                <a
+                  href={office.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 text-foreground/70 transition-colors hover:text-primary"
+                >
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                   <span>{office.address}</span>
-                </div>
+                </a>
                 <a
                   href={office.phoneHref}
                   className="flex items-center gap-3 text-foreground/70 transition-colors hover:text-primary"

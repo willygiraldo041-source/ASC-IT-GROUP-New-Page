@@ -7,8 +7,8 @@
 export interface Office {
   /** Clave i18n del país (messages: offices.<key>.country / .city) */
   key: 'colombia' | 'spain'
-  /** Emoji de bandera */
-  flag: string
+  /** Código de país para el componente <Flag /> */
+  countryCode: 'co' | 'es'
   /** Dirección en una sola línea, tal cual se muestra */
   address: string
   /** Teléfono formateado para mostrar */
@@ -26,7 +26,7 @@ function mapsUrl(address: string): string {
 export const OFFICES: Office[] = [
   {
     key: 'colombia',
-    flag: '🇨🇴',
+    countryCode: 'co',
     address: 'Cl. 81 #11-08, Chapinero, Bogotá, Colombia',
     phone: '+57 314 795 0662',
     phoneHref: 'tel:+573147950662',
@@ -34,7 +34,7 @@ export const OFFICES: Office[] = [
   },
   {
     key: 'spain',
-    flag: '🇪🇸',
+    countryCode: 'es',
     address: 'Calle de Peña Ubiña 1, 47013 Valladolid, España',
     phone: '+34 746 06 31 31',
     phoneHref: 'tel:+34746063131',

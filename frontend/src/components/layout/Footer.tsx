@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Mail, Phone, MapPin } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
+import { Flag } from '@/components/ui/Flag'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { OFFICES } from '@/lib/offices'
 import type { SiteSettings } from '@/types/sanity'
@@ -186,7 +187,7 @@ export function Footer({ settings }: FooterProps) {
               {OFFICES.map((office) => (
                 <li key={office.key} className="text-sm text-foreground/60">
                   <div className="mb-1 flex items-center gap-2 font-medium text-foreground/80">
-                    <span aria-hidden>{office.flag}</span>
+                    <Flag country={office.countryCode} />
                     <span>{t(`offices.${office.key}.country`)}</span>
                   </div>
                   <a
