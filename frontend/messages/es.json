@@ -183,8 +183,8 @@
     }
   },
   "offices": {
-    "title": "Nuestras oficinas",
-    "directions": "Cómo llegar",
+    "title": "Dónde operamos",
+    "directions": "Agendar reunión",
     "colombia": {
       "city": "Bogotá",
       "country": "Colombia"
@@ -194,8 +194,8 @@
       "country": "España"
     },
     "presence": {
-      "title": "Presencia internacional",
-      "description": "Oficinas en Colombia y España para acompañar a empresas en Latinoamérica y Europa."
+      "title": "Dónde operamos",
+      "description": "Equipo en Colombia y España para acompañar a empresas en Latinoamérica y Europa."
     }
   },
   "legalNotice": {

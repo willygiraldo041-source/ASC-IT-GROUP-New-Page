@@ -183,8 +183,8 @@
     }
   },
   "offices": {
-    "title": "Our offices",
-    "directions": "Get directions",
+    "title": "Where we operate",
+    "directions": "Book a meeting",
     "colombia": {
       "city": "Bogotá",
       "country": "Colombia"
@@ -194,8 +194,8 @@
       "country": "Spain"
     },
     "presence": {
-      "title": "International presence",
-      "description": "Offices in Colombia and Spain serving companies across Latin America and Europe."
+      "title": "Where we operate",
+      "description": "Team in Colombia and Spain supporting companies across Latin America and Europe."
     }
   },
   "legalNotice": {

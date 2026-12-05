@@ -1,6 +1,6 @@
 'use client'
 
-import { MapPin, Phone, Navigation } from 'lucide-react'
+import { MapPin, Phone, Calendar } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
 import { Flag } from '@/components/ui/Flag'
 import { useLanguage } from '@/contexts/LanguageContext'
@@ -45,15 +45,10 @@ export function InternationalPresence() {
               </div>
 
               <div className="space-y-3 text-sm">
-                <a
-                  href={office.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-start gap-3 text-foreground/70 transition-colors hover:text-primary"
-                >
+                <div className="flex items-start gap-3 text-foreground/70">
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                   <span>{office.address}</span>
-                </a>
+                </div>
                 <a
                   href={office.phoneHref}
                   className="flex items-center gap-3 text-foreground/70 transition-colors hover:text-primary"
@@ -64,12 +59,10 @@ export function InternationalPresence() {
               </div>
 
               <a
-                href={office.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/#contact"
                 className="mt-5 inline-flex items-center gap-2 rounded-lg border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-medium text-primary transition-all duration-300 hover:bg-primary/20"
               >
-                <Navigation className="h-4 w-4" />
+                <Calendar className="h-4 w-4" />
                 {t('offices.directions')}
               </a>
             </div>
