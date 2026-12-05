@@ -1,6 +1,6 @@
 'use client'
 
-import { MapPin, Phone, Calendar } from 'lucide-react'
+import { MapPin, Phone, Mail, Calendar } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
 import { Flag } from '@/components/ui/Flag'
 import { useLanguage } from '@/contexts/LanguageContext'
@@ -56,6 +56,15 @@ export function InternationalPresence() {
                   <Phone className="h-5 w-5 shrink-0 text-primary" />
                   <span>{office.phone}</span>
                 </a>
+                {office.email && (
+                  <a
+                    href={`mailto:${office.email}`}
+                    className="flex items-center gap-3 text-foreground/70 transition-colors hover:text-primary"
+                  >
+                    <Mail className="h-5 w-5 shrink-0 text-primary" />
+                    <span className="break-all">{office.email}</span>
+                  </a>
+                )}
               </div>
 
               <a

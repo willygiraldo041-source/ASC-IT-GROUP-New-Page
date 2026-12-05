@@ -59,6 +59,7 @@ export interface ContactPoint {
   contactType: string
   email?: string
   areaServed?: string
+  availableLanguage?: string | string[]
 }
 
 export interface OrganizationSchema {

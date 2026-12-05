@@ -17,6 +17,8 @@ export interface Office {
   phoneHref: string
   /** URL de Google Maps (search API) hacia la dirección */
   mapsUrl: string
+  /** Correo comercial específico de la sede (opcional) */
+  email?: string
 }
 
 function mapsUrl(address: string): string {
@@ -39,5 +41,6 @@ export const OFFICES: Office[] = [
     phone: '+34 746 06 31 31',
     phoneHref: 'tel:+34746063131',
     mapsUrl: mapsUrl('Calle de Peña Ubiña 1, 47013 Valladolid, España'),
+    email: 'comercial.spain@ascitgroup.com',
   },
 ]
