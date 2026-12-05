@@ -3,6 +3,7 @@
 import { lazy, Suspense, Component, useState, useEffect, type ReactNode } from 'react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/Button'
+import { Flag } from '@/components/ui/Flag'
 import { useLanguage } from '@/contexts/LanguageContext'
 
 const Spline = lazy(() => import('@splinetool/react-spline'))
@@ -120,10 +121,14 @@ export function Hero() {
           </p>
 
           <p
-            className="text-foreground/50 text-xs font-light mt-2 opacity-0 animate-fade-up"
+            className="text-foreground/50 text-xs font-light mt-2 opacity-0 animate-fade-up flex items-center justify-center gap-2"
             style={{ animationDelay: '0.95s' }}
           >
-            {t('hero.locations')}
+            <Flag country="co" className="h-4 w-[22px]" />
+            <span>{t('offices.colombia.city')}</span>
+            <span aria-hidden>·</span>
+            <Flag country="es" className="h-4 w-[22px]" />
+            <span>{t('offices.spain.city')}</span>
           </p>
         </div>
       </div>
