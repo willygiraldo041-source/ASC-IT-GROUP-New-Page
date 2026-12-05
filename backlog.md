@@ -144,7 +144,11 @@ main (protegida)
 | M-01 | Botones y enlaces no funcionan en móvil (Hero, CTA, WhatsApp) | ✅ Cerrado | Validado 2026-06-24 — botones funcionan correctamente en móvil |
 | CI-01 | CI/CD automático: Sanity webhook → GitHub Actions → Cloudflare Workers | ✅ Configurado 2026-06-24 |
 | SEO-01 | SEO completo para posicionamiento Colombia/LatAm | ✅ Cerrado 2026-06-24 |
+| B-01 | Blog con Sanity Studio (habilitación + fix visualización) | ✅ Cerrado 2026-07-05 |
 | UI-02 | Mejoras de diseño y profesionalismo (pendiente definir alcance) | 🟡 Media | Por definir |
+| SEO-02 | Fix hreflang rotos: alternates `/en/*` apuntan a 404 | 🔴 Alta | 2026-07-05 |
+| B-02 | Blog a build time: eliminar fetch en navegador (CORS/SEO) | 🟠 Media-Alta | Por definir |
+| H-01 | Higiene: deps muertas, Vercel Analytics 404, console.logs, workers_dev | 🟡 Media | Por definir |
 
 ---
 
@@ -198,6 +202,71 @@ main (protegida)
 
 ---
 
+## Épica B-01 — Blog con Sanity Studio ✅ CERRADA
+
+**Objetivo:** habilitar el blog del sitio con contenido gestionado desde Sanity Studio y dejarlo visible en producción.
+**Fecha de cierre:** 2026-07-05
+**Causa raíz del bug de "No hay posts":** NO era el código. `BlogPageClient.tsx` obtiene los posts en el navegador en runtime (`client.fetch`), y el dominio de producción `https://www.ascitgroup.com` no estaba en los **CORS Origins** del proyecto Sanity `4z0gk085`. El navegador bloqueaba el `fetch` y el `.catch(() => [])` lo dejaba en 0 posts. El fix de la query (`1f8424e`) y el deploy siempre estuvieron correctos.
+
+### Tareas
+
+- [x] **B-01-T01** · Habilitar blog: estructura, queries GROQ y SEO (commit `7473993`) ✅ 2026-07-05
+- [x] **B-01-T02** · Filtro de idioma tolerante a posts sin campo `language` (commit `1f8424e`) ✅ 2026-07-05
+- [x] **B-01-T03** · Diagnóstico: deploy `1f8424e` verificado exitoso (GitHub API); datos publicados y query correcta contra Sanity en vivo; confirmado bloqueo CORS en consola del navegador (`origin https://www.ascitgroup.com` sin `Access-Control-Allow-Origin`) ✅ 2026-07-05
+- [x] **B-01-T04** · Agregar `https://www.ascitgroup.com` y `https://ascitgroup.com` a CORS Origins de Sanity (`4z0gk085`) con **Allow credentials OFF** — realizado por el usuario en `manage.sanity.io`. Blog muestra los 2 posts, sin redeploy ✅ 2026-07-05
+
+### Cabos sueltos detectados en consola (no bloquean el blog — pendientes)
+
+- [ ] **B-01-T05** · Vercel Web Analytics da 404 (`/_vercel/insights/script.js`) — el sitio corre en Cloudflare, no en Vercel. Quitar `<Analytics/>` de Vercel o migrar a Cloudflare Web Analytics
+- [ ] **B-01-T06** · CSP bloquea el beacon de Cloudflare Insights (`static.cloudflareinsights.com`) — añadir ese dominio a `script-src` en `frontend/public/_headers` si se quieren las métricas
+
+---
+
+## Épica SEO-02 — Fix hreflang rotos (alternates `/en/*` → 404)
+
+**Origen:** análisis del aplicativo 2026-07-05. El sitemap y los metadata declaran versiones en inglés (`https://ascitgroup.com/en`, `/en/blog`, `/en/services/*`…) vía hreflang, pero esas rutas **no existen**: no hay `app/en/`, no hay segmento `[locale]` y el export estático no admite middleware. Verificado en producción: `/en` y `/en/blog` devuelven 404.
+**Impacto:** Search Console reporta errores de hreflang; señales de idioma rotas socavan el trabajo de SEO-01.
+**Decisión:** quitar los alternates EN (sitemap + metadata) hasta que existan rutas `/en/*` reales. Generar las páginas EN estáticas queda como alcance futuro (candidato a épica propia si se prioriza el mercado anglo).
+**Rama de trabajo:** `fix/seo-hreflang-en-404`
+
+### Tareas
+
+- [ ] **SEO-02-T01** · Quitar bloques `xhtml:link` hreflang del `frontend/public/sitemap.xml`
+- [ ] **SEO-02-T02** · Quitar `alternates.languages` con `/en/*` de `frontend/src/lib/seo/metadata.ts` (default + `generateServiceMetadata` + `generateBlogMetadata`)
+- [ ] **SEO-02-T03** · Quitar bloques `languages` en páginas: `app/page.tsx`, `app/about/page.tsx`, `app/blog/page.tsx`
+- [ ] **SEO-02-T04** · `pnpm lint && pnpm build` OK
+- [ ] **SEO-02-T05** · Deploy + reenviar sitemap en Search Console
+
+---
+
+## Épica B-02 — Blog a build time (pendiente)
+
+**Origen:** análisis del aplicativo 2026-07-05. `BlogPageClient.tsx` y `BlogPostClient.tsx` hacen `client.fetch` en el navegador (`useEffect`): el HTML estático del blog no contiene los posts (un crawler ve "cargando…"), y la dependencia de CORS ya causó el bug de B-01.
+**Objetivo:** alinear el blog con el patrón del resto del sitio — fetch en el server component en build time → props al client component. El webhook CI-01 cubre los rebuilds al publicar posts nuevos.
+
+### Tareas (borrador)
+
+- [ ] **B-02-T01** · `app/blog/page.tsx`: fetch de posts (ES y EN) en build time, pasar como props a `BlogPageClient`
+- [ ] **B-02-T02** · `app/blog/[slug]/page.tsx`: fetch del post completo en build time, pasar como props a `BlogPostClient`
+- [ ] **B-02-T03** · Verificar que el HTML exportado en `out/` contiene el contenido de los posts
+- [ ] **B-02-T04** · Confirmar que el webhook CI-01 dispara rebuild al publicar (cerrar pendiente de la sesión 2026-06-24: URL `workflow_dispatch` + body `{"ref":"main"}`)
+
+---
+
+## Épica H-01 — Higiene de dependencias y residuos (pendiente)
+
+**Origen:** análisis del aplicativo 2026-07-05.
+
+### Tareas (borrador)
+
+- [ ] **H-01-T01** · Eliminar dependencias sin uso en `frontend/src`: `resend`, `react-google-recaptcha-v3`, `next-seo`, `@tsparticles/react`, `@tsparticles/slim`, `@studio-freight/lenis`, `@opennextjs/cloudflare`
+- [ ] **H-01-T02** · Resolver B-01-T05: quitar `<Analytics/>` de Vercel en `app/layout.tsx` (404 en producción) o migrar a Cloudflare Web Analytics
+- [ ] **H-01-T03** · Resolver B-01-T06: añadir `static.cloudflareinsights.com` a `script-src` en `_headers` si se adopta Cloudflare Analytics
+- [ ] **H-01-T04** · Eliminar los 14 `console.log` residuales en `frontend/src` (incluye logs de posts en `BlogPageClient.tsx`)
+- [ ] **H-01-T05** · D-01-T08: quitar `workers_dev: true` de `wrangler.jsonc` (contenido duplicado en dominio `workers.dev`)
+
+---
+
 ## Historial de sesiones
 
 | Fecha | Épica(s) trabajadas | Tareas completadas | PR |
@@ -212,4 +281,5 @@ main (protegida)
 | 2026-06-24 | CI-01 (webhook Sanity→GitHub) | Pipeline verde en push. Webhook 401→422 depurado. **Pendiente:** cambiar URL a `workflow_dispatch` y body a `{"ref":"main"}`, probar Redeliver | — |
 | 2026-06-24 | UI (footer) | Eliminar ícono de Telegram (`Footer.tsx`) — no se usa profesionalmente. Build + deploy OK. | — |
 | 2026-06-24 | SEO-01 (SEO completo) | robots.txt + sitemap.xml (34 URLs, hreflang ES/EN); metadata + OG + canonical en 28 páginas; Schema.org ServiceSchema + BreadcrumbSchema en todos los servicios; keywords colombianas. Build 40 páginas OK, deploy Cloudflare OK. Sitemap enviado a Search Console. **Épica SEO-01 CERRADA ✅** | — |
+| 2026-07-05 | B-01 (blog) | Diagnóstico del bug "No hay posts": no era código — deploy `1f8424e` verificado OK, datos publicados, query correcta. Causa raíz = CORS: faltaba `www.ascitgroup.com`/`ascitgroup.com` en CORS Origins de Sanity `4z0gk085`. Usuario los agregó (credentials OFF) → 2 posts visibles sin redeploy. **Épica B-01 CERRADA ✅** T05/T06 (Vercel Analytics 404, CSP Cloudflare Insights) quedan pendientes | — |
 

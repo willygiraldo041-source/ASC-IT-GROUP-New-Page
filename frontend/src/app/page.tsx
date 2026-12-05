@@ -25,11 +25,6 @@ export const metadata: Metadata = genMetadata({
     'cybersecurity company Colombia',
   ],
   canonical: SITE_URL,
-  languages: {
-    'es': SITE_URL,
-    'en': `${SITE_URL}/en`,
-    'x-default': SITE_URL,
-  },
   openGraph: {
     type: 'website',
     title: 'ASC IT GROUP | Empresa de Ciberseguridad en Colombia',

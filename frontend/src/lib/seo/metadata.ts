@@ -25,11 +25,6 @@ export function generateMetadata(config: Partial<SEOConfig>): Metadata {
     },
     alternates: {
       canonical: seo.canonical || SITE_URL,
-      languages: seo.languages || {
-        'es': SITE_URL,
-        'en': `${SITE_URL}/en`,
-        'x-default': SITE_URL,
-      },
     },
   }
 
@@ -82,11 +77,6 @@ export function generateServiceMetadata(
     description,
     keywords: [...(keywords ?? [serviceName.toLowerCase()]), ...COLOMBIAN_KEYWORDS],
     canonical: canonicalUrl,
-    languages: {
-      'es': canonicalUrl,
-      'en': `${SITE_URL}/en/services/${slug}`,
-      'x-default': canonicalUrl,
-    },
     openGraph: {
       type: 'website',
       title: `${serviceName} | ASC IT GROUP`,
@@ -119,11 +109,6 @@ export function generateBlogMetadata(
     description,
     keywords: ['cybersecurity blog', 'security insights', 'pentesting guide', 'ciberseguridad Colombia'],
     canonical: canonicalUrl,
-    languages: {
-      'es': canonicalUrl,
-      'en': `${SITE_URL}/en/blog/${slug}`,
-      'x-default': canonicalUrl,
-    },
     openGraph: {
       type: 'article',
       title,
