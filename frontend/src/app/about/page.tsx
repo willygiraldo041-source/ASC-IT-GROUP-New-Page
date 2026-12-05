@@ -29,6 +29,7 @@ export const metadata: Metadata = genMetadata({
 })
 import { Shield, Target, Users, Award, CheckCircle2, Cloud, Swords, Bot, Lock, ArrowLeft } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
+import { InternationalPresence } from '@/components/sections/InternationalPresence'
 
 export default function AboutPage() {
   return (
@@ -114,6 +115,9 @@ export default function AboutPage() {
           </div>
         </Container>
       </section>
+
+      {/* Presencia internacional */}
+      <InternationalPresence />
 
       {/* CTA Section */}
       <section className="py-20">

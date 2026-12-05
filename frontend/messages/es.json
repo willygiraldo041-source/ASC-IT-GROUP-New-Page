@@ -71,6 +71,7 @@
     "subtitle": "Detectamos, fortalecemos e implementamos sistemas de defensa inteligentes.",
     "description": "En ASC IT GROUP ofrecemos soluciones de ciberseguridad e innovación tecnológica diseñadas para proteger tu información y garantizar la continuidad de tu negocio.",
     "tagline": "Expertos en pentesting, Ciberseguridad y consultoría para tu empresa.",
+    "locations": "🇨🇴 Bogotá · 🇪🇸 Valladolid",
     "cta": {
       "primary": "Nuestros Servicios",
       "secondary": "¿Quiénes Somos?"
@@ -182,6 +183,39 @@
       "location": "Ubicación"
     }
   },
+  "offices": {
+    "title": "Nuestras oficinas",
+    "directions": "Cómo llegar",
+    "colombia": {
+      "city": "Bogotá",
+      "country": "Colombia"
+    },
+    "spain": {
+      "city": "Valladolid",
+      "country": "España"
+    },
+    "presence": {
+      "title": "Presencia internacional",
+      "description": "Operamos desde dos sedes para acompañar a nuestros clientes a ambos lados del Atlántico: Bogotá (Colombia) como centro de operaciones para Latinoamérica y Valladolid (España) para dar servicio a empresas en Europa. Dondequiera que estés, protegemos tu negocio con los mismos estándares."
+    }
+  },
+  "legalNotice": {
+    "title": "Aviso Legal",
+    "backHome": "Volver al Inicio",
+    "lastUpdated": "Última actualización: diciembre 2026",
+    "intro": "En cumplimiento del deber de información recogido en el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se ponen a disposición de los usuarios los siguientes datos identificativos del titular de este sitio web.",
+    "identificationTitle": "Datos identificativos del titular",
+    "companyName": "Razón social",
+    "taxId": "NIF/CIF",
+    "address": "Domicilio social",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "registry": "Registro Mercantil",
+    "objectTitle": "Objeto",
+    "objectText": "El presente Aviso Legal regula el uso del sitio web ascitgroup.com, titularidad de ASC IT GROUP, dedicado a la prestación de servicios de ciberseguridad, pentesting y consultoría tecnológica.",
+    "contactTitle": "Contacto",
+    "contactText": "Para cualquier consulta relacionada con este Aviso Legal puede escribirnos a:"
+  },
   "footer": {
     "description": "Expertos en ciberseguridad, pentesting y ethical hacking. Protegemos tu negocio con soluciones avanzadas de seguridad.",
     "followUs": "Síguenos",
@@ -204,7 +238,8 @@
     },
     "legal": {
       "privacy": "Política de Privacidad",
-      "terms": "Términos de Servicio"
+      "terms": "Términos de Servicio",
+      "legalNotice": "Aviso Legal"
     },
     "copyright": "© {year} ASC IT GROUP. Todos los derechos reservados."
   },

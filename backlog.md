@@ -273,6 +273,28 @@ main (protegida)
 
 ---
 
+## Épica ES-01 — Presencia internacional España (Valladolid) ✅ CERRADA
+
+**Origen:** inicio de operaciones en España (2026-12-05). Oficina del socio en Valladolid; se quiere mostrar presencia en España en la web para visibilidad y SEO. El tema legal/fiscal lo gestionará una empresa legal española del socio.
+**Decisión del usuario:** mantener AMBAS oficinas (Bogotá 🇨🇴 + Valladolid 🇪🇸) en toda la web; Aviso Legal publicado con placeholders hasta que la firma legal española entregue los datos.
+**Datos:** Oficina ES: Calle de Peña Ubiña 1, 47013 Valladolid, España · Tel +34 746 06 31 31. Oficina CO: Cl. 81 #11-08, Chapinero, Bogotá · Tel +57 314 795 0662. Email: sac@ascitgroup.com.
+**Rama de trabajo:** `feat/oficina-espana` → merge a `main`
+
+### Tareas
+
+- [x] **ES-01-T01** · Footer: bloques 🇨🇴/🇪🇸 con `MapPin`, dirección (enlace Google Maps) y teléfono (`tel:`)
+- [x] **ES-01-T02** · Sección Contacto: columna izquierda → "Nuestras oficinas" con 2 tarjetas + botón "Cómo llegar"
+- [x] **ES-01-T03** · Página "Nosotros": sección "Presencia internacional" (subcomponente cliente `InternationalPresence` para i18n, ya que `/about` está hardcodeado)
+- [x] **ES-01-T04** · Hero: línea `🇨🇴 Bogotá · 🇪🇸 Valladolid` bajo el tagline
+- [x] **ES-01-T05** · Traducciones ES/EN: `offices.*`, `hero.locations`, `legalNotice.*`, `footer.legal.legalNotice`
+- [x] **ES-01-T06** · Página Aviso Legal `/legal-notice` (LSSI) con placeholders `[PENDIENTE: Razón social/NIF-CIF/Registro Mercantil]` + enlace en footer + entrada en sitemap
+- [x] **ES-01-T07** · SEO: `organizationSchema` con 2 `PostalAddress` (CO+ES), 2 `contactPoint`, email/url/logo; tipo `OrganizationSchema` ampliado a arrays; `sameAs` corregido a las redes reales
+- [x] **ES-01-T08** · Fuente única `src/lib/offices.ts` reutilizada en footer/contacto/about/SEO
+- [x] **ES-01-T09** · `pnpm build` OK + prueba local `pnpm dev` (rutas 200, sin errores i18n)
+- [ ] **ES-01-T10** · **Pendiente del usuario:** la firma legal española entrega Razón social, NIF/CIF y Registro Mercantil → rellenar placeholders en `legal-notice/LegalNoticeClient.tsx`
+
+---
+
 ## Historial de sesiones
 
 | Fecha | Épica(s) trabajadas | Tareas completadas | PR |
@@ -289,4 +311,5 @@ main (protegida)
 | 2026-06-24 | SEO-01 (SEO completo) | robots.txt + sitemap.xml (34 URLs, hreflang ES/EN); metadata + OG + canonical en 28 páginas; Schema.org ServiceSchema + BreadcrumbSchema en todos los servicios; keywords colombianas. Build 40 páginas OK, deploy Cloudflare OK. Sitemap enviado a Search Console. **Épica SEO-01 CERRADA ✅** | — |
 | 2026-07-05 | B-01 (blog) | Diagnóstico del bug "No hay posts": no era código — deploy `1f8424e` verificado OK, datos publicados, query correcta. Causa raíz = CORS: faltaba `www.ascitgroup.com`/`ascitgroup.com` en CORS Origins de Sanity `4z0gk085`. Usuario los agregó (credentials OFF) → 2 posts visibles sin redeploy. **Épica B-01 CERRADA ✅** T05/T06 (Vercel Analytics 404, CSP Cloudflare Insights) quedan pendientes | — |
 | 2026-12-05 | SEO-02 (fix hreflang /en 404) | T01–T04 completadas: eliminados hreflang `xhtml:link` del sitemap y `alternates.languages`/`SEOConfig.languages` en metadata y páginas. `pnpm build` OK. Merge `--no-ff` a `main` (`0b53eb6`) + push → deploy Cloudflare automático. **Épica SEO-02 CERRADA ✅** T05 pendiente del usuario: reenviar sitemap en Search Console. (PR no formal: `gh` CLI no instalado, merge directo por Git.) | fix/seo-hreflang-en-404 → main |
+| 2026-12-05 | ES-01 (presencia España) | T01–T09 completadas: oficina Valladolid 🇪🇸 + Bogotá 🇨🇴 en footer, sección Contacto ("Nuestras oficinas"), página Nosotros ("Presencia internacional"), hero y JSON-LD (2 `PostalAddress`). Nueva página `/legal-notice` (LSSI) con placeholders. Traducciones ES/EN. `src/lib/offices.ts` como fuente única. `pnpm build` OK + `pnpm dev` 200 sin errores. **Épica ES-01 CERRADA ✅** T10 pendiente del usuario: datos legales de la firma española para rellenar placeholders. | feat/oficina-espana → main |
 

@@ -44,27 +44,33 @@ export type JsonLdSchema =
   | BreadcrumbSchema
   | FAQPageSchema
 
+export interface PostalAddress {
+  '@type': 'PostalAddress'
+  streetAddress?: string
+  addressLocality: string
+  addressRegion?: string
+  postalCode?: string
+  addressCountry: string
+}
+
+export interface ContactPoint {
+  '@type': 'ContactPoint'
+  telephone: string
+  contactType: string
+  email?: string
+  areaServed?: string
+}
+
 export interface OrganizationSchema {
   '@context': 'https://schema.org'
   '@type': 'Organization'
   name: string
   url: string
   logo?: string
+  email?: string
   description?: string
-  address?: {
-    '@type': 'PostalAddress'
-    streetAddress?: string
-    addressLocality: string
-    addressRegion?: string
-    postalCode?: string
-    addressCountry: string
-  }
-  contactPoint?: {
-    '@type': 'ContactPoint'
-    telephone: string
-    contactType: string
-    email?: string
-  }
+  address?: PostalAddress | PostalAddress[]
+  contactPoint?: ContactPoint | ContactPoint[]
   sameAs?: string[]
 }
 

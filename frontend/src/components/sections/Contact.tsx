@@ -5,35 +5,15 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Mail, Phone, MapPin, Send } from 'lucide-react'
+import { Mail, Phone, MapPin, Send, Navigation } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
 import { Button } from '@/components/ui/Button'
 import { fadeInUp, staggerContainer } from '@/lib/animations'
 import { contactFormSchema, type ContactFormData } from '@/lib/validations'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { useAnalytics } from '@/hooks/useAnalytics'
+import { OFFICES } from '@/lib/offices'
 import toast from 'react-hot-toast'
-
-const contactInfoData = [
-  {
-    icon: Mail,
-    key: 'email',
-    value: 'sac@ascitgroup.com',
-    href: 'mailto:sac@ascitgroup.com',
-  },
-  {
-    icon: Phone,
-    key: 'phone',
-    value: '+57 314 795 0662',
-    href: 'tel:+573147950662',
-  },
-  {
-    icon: MapPin,
-    key: 'location',
-    value: 'Bogotá, Colombia',
-    href: '#',
-  },
-]
 
 export function Contact() {
   const { t } = useLanguage()
@@ -134,7 +114,7 @@ export function Contact() {
         </motion.div>
 
         <div className="grid gap-12 lg:grid-cols-2">
-          {/* Contact Info */}
+          {/* Our Offices */}
           <motion.div
             ref={ref}
             variants={staggerContainer}
@@ -142,37 +122,54 @@ export function Contact() {
             animate={inView ? 'animate' : 'initial'}
             className="space-y-6"
           >
-            {contactInfoData.map((info) => (
-              <motion.a
-                key={info.key}
+            <motion.h3 variants={fadeInUp} className="text-2xl font-bold">
+              {t('offices.title')}
+            </motion.h3>
+
+            {OFFICES.map((office) => (
+              <motion.div
+                key={office.key}
                 variants={fadeInUp}
-                href={info.href}
-                whileHover={{ x: 4 }}
-                className="group flex items-start gap-4 rounded-2xl border border-white/5 bg-gradient-to-b from-white/5 to-transparent p-6 backdrop-blur-sm transition-all duration-300 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/10"
+                className="rounded-2xl border border-white/5 bg-gradient-to-b from-white/5 to-transparent p-6 backdrop-blur-sm transition-all duration-300 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/10"
               >
-                {/* Icon Container con efectos PRO */}
-                <div className="relative">
-                  {/* Icon Background con gradient animado */}
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary/20 to-blue-500/20 transition-all duration-300 group-hover:from-primary/40 group-hover:to-blue-500/40 group-hover:scale-110">
-                    <info.icon className="h-6 w-6 text-primary transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_8px_rgba(59,130,246,0.8)]" />
-                  </div>
-                  
-                  {/* Glow Effect Emergente */}
-                  <div className="absolute inset-0 rounded-xl bg-primary/30 opacity-0 blur-xl transition-all duration-300 group-hover:opacity-100" />
-                  
-                  {/* Shine Effect */}
-                  <div className="absolute inset-0 rounded-xl bg-gradient-to-tr from-transparent via-primary/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                </div>
-                
-                <div className="transition-transform duration-300 group-hover:translate-x-1">
-                  <div className="text-sm text-foreground/60 mb-1 transition-colors duration-300 group-hover:text-primary/80">
-                    {t(`contact.info.${info.key}`)}
-                  </div>
-                  <div className="text-lg font-medium transition-colors duration-300 group-hover:text-primary">
-                    {info.value}
+                <div className="mb-4 flex items-center gap-3">
+                  <span className="text-2xl" aria-hidden>
+                    {office.flag}
+                  </span>
+                  <div>
+                    <div className="text-lg font-semibold">
+                      {t(`offices.${office.key}.city`)}
+                    </div>
+                    <div className="text-sm text-foreground/60">
+                      {t(`offices.${office.key}.country`)}
+                    </div>
                   </div>
                 </div>
-              </motion.a>
+
+                <div className="space-y-3 text-sm">
+                  <div className="flex items-start gap-3 text-foreground/70">
+                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                    <span>{office.address}</span>
+                  </div>
+                  <a
+                    href={office.phoneHref}
+                    className="flex items-center gap-3 text-foreground/70 transition-colors hover:text-primary"
+                  >
+                    <Phone className="h-5 w-5 shrink-0 text-primary" />
+                    <span>{office.phone}</span>
+                  </a>
+                </div>
+
+                <a
+                  href={office.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-2 rounded-lg border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-medium text-primary transition-all duration-300 hover:bg-primary/20"
+                >
+                  <Navigation className="h-4 w-4" />
+                  {t('offices.directions')}
+                </a>
+              </motion.div>
             ))}
           </motion.div>
 
