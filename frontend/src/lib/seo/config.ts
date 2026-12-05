@@ -60,23 +60,47 @@ export const organizationSchema: OrganizationSchema = {
   '@type': 'Organization',
   name: SITE_NAME,
   url: SITE_URL,
-  logo: `${SITE_URL}/logo.png`,
+  logo: DEFAULT_OG_IMAGE,
+  email: 'sac@ascitgroup.com',
   description: SITE_DESCRIPTION,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Bogotá',
-    addressCountry: 'CO',
-  },
-  contactPoint: {
-    '@type': 'ContactPoint',
-    telephone: '+57-314-795-0662',
-    contactType: 'customer service',
-    email: 'sac@ascitgroup.com',
-  },
+  address: [
+    {
+      '@type': 'PostalAddress',
+      streetAddress: 'Cl. 81 #11-08',
+      addressLocality: 'Bogotá',
+      addressRegion: 'Chapinero',
+      addressCountry: 'CO',
+    },
+    {
+      '@type': 'PostalAddress',
+      streetAddress: 'Calle de Peña Ubiña 1',
+      postalCode: '47013',
+      addressLocality: 'Valladolid',
+      addressCountry: 'ES',
+    },
+  ],
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: '+573147950662',
+      contactType: 'customer service',
+      email: 'sac@ascitgroup.com',
+      areaServed: 'CO',
+    },
+    {
+      '@type': 'ContactPoint',
+      telephone: '+34746063131',
+      contactType: 'customer service',
+      email: 'sac@ascitgroup.com',
+      areaServed: 'ES',
+    },
+  ],
   sameAs: [
-    'https://www.linkedin.com/company/ascitgroup',
-    'https://twitter.com/ascitgroup',
-    'https://www.facebook.com/ascitgroup',
+    'https://www.linkedin.com/company/ascybersecurity/',
+    'https://x.com/asccybersec',
+    'https://www.facebook.com/asccybersec',
+    'https://www.instagram.com/ascybersecurity',
+    'https://www.youtube.com/@ASC_IT_GROUP',
   ],
 }
 

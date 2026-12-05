@@ -71,6 +71,7 @@
     "subtitle": "We detect, strengthen and implement intelligent defense systems.",
     "description": "At ASC IT GROUP we offer cybersecurity and technological innovation solutions designed to protect your information and guarantee the continuity of your business.",
     "tagline": "Experts in pentesting, Cybersecurity and consulting for your company.",
+    "locations": "🇨🇴 Bogotá · 🇪🇸 Valladolid",
     "cta": {
       "primary": "Our Services",
       "secondary": "Who We Are?"
@@ -182,6 +183,39 @@
       "location": "Location"
     }
   },
+  "offices": {
+    "title": "Our offices",
+    "directions": "Get directions",
+    "colombia": {
+      "city": "Bogotá",
+      "country": "Colombia"
+    },
+    "spain": {
+      "city": "Valladolid",
+      "country": "Spain"
+    },
+    "presence": {
+      "title": "International presence",
+      "description": "We operate from two locations to support our clients on both sides of the Atlantic: Bogotá (Colombia) as our operations hub for Latin America, and Valladolid (Spain) to serve companies across Europe. Wherever you are, we protect your business to the same standards."
+    }
+  },
+  "legalNotice": {
+    "title": "Legal Notice",
+    "backHome": "Back to Home",
+    "lastUpdated": "Last updated: December 2026",
+    "intro": "In compliance with the information duty set out in Article 10 of Spanish Law 34/2002 of 11 July, on Information Society Services and Electronic Commerce (LSSI-CE), the following identifying details of the owner of this website are made available to users.",
+    "identificationTitle": "Owner identification details",
+    "companyName": "Legal name",
+    "taxId": "Tax ID (NIF/CIF)",
+    "address": "Registered address",
+    "email": "Email",
+    "phone": "Phone",
+    "registry": "Commercial Registry",
+    "objectTitle": "Purpose",
+    "objectText": "This Legal Notice governs the use of the website ascitgroup.com, owned by ASC IT GROUP, which provides cybersecurity, pentesting and technology consulting services.",
+    "contactTitle": "Contact",
+    "contactText": "For any query regarding this Legal Notice you can write to us at:"
+  },
   "footer": {
     "description": "Experts in cybersecurity, pentesting, and ethical hacking. We protect your business with advanced security solutions.",
     "followUs": "Follow Us",
@@ -204,7 +238,8 @@
     },
     "legal": {
       "privacy": "Privacy Policy",
-      "terms": "Terms of Service"
+      "terms": "Terms of Service",
+      "legalNotice": "Legal Notice"
     },
     "copyright": "© {year} ASC IT GROUP. All rights reserved."
   },

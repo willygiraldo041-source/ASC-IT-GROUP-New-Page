@@ -2,9 +2,10 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { Mail, Phone } from 'lucide-react'
+import { Mail, Phone, MapPin } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { OFFICES } from '@/lib/offices'
 import type { SiteSettings } from '@/types/sanity'
 
 const footerLinksData = {
@@ -23,6 +24,7 @@ const footerLinksData = {
   legal: [
     { key: 'privacy', href: '/privacy' },
     { key: 'terms', href: '/terms' },
+    { key: 'legalNotice', href: '/legal-notice' },
   ],
 }
 
@@ -170,23 +172,41 @@ export function Footer({ settings }: FooterProps) {
             <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">
               {t('footer.sections.contact')}
             </h3>
-            <ul className="space-y-2">
-              {settings?.email && (
-                <li className="flex items-center gap-2 text-sm text-foreground/60">
-                  <Mail className="h-4 w-4 text-primary" />
-                  <a href={`mailto:${settings.email}`} className="hover:text-primary transition-colors">
-                    {settings.email}
+            <ul className="space-y-4">
+              <li className="flex items-center gap-2 text-sm text-foreground/60">
+                <Mail className="h-4 w-4 text-primary shrink-0" />
+                <a
+                  href={`mailto:${settings?.email || 'sac@ascitgroup.com'}`}
+                  className="hover:text-primary transition-colors"
+                >
+                  {settings?.email || 'sac@ascitgroup.com'}
+                </a>
+              </li>
+
+              {OFFICES.map((office) => (
+                <li key={office.key} className="text-sm text-foreground/60">
+                  <div className="mb-1 flex items-center gap-2 font-medium text-foreground/80">
+                    <span aria-hidden>{office.flag}</span>
+                    <span>{t(`offices.${office.key}.country`)}</span>
+                  </div>
+                  <a
+                    href={office.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-2 hover:text-primary transition-colors"
+                  >
+                    <MapPin className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                    <span>{office.address}</span>
+                  </a>
+                  <a
+                    href={office.phoneHref}
+                    className="mt-1 flex items-center gap-2 hover:text-primary transition-colors"
+                  >
+                    <Phone className="h-4 w-4 text-primary shrink-0" />
+                    <span>{office.phone}</span>
                   </a>
                 </li>
-              )}
-              {settings?.phone && (
-                <li className="flex items-center gap-2 text-sm text-foreground/60">
-                  <Phone className="h-4 w-4 text-primary" />
-                  <a href={`tel:${settings.phone.replace(/\s/g, '')}`} className="hover:text-primary transition-colors">
-                    {settings.phone}
-                  </a>
-                </li>
-              )}
+              ))}
             </ul>
           </div>
         </div>

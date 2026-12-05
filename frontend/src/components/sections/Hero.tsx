@@ -118,6 +118,13 @@ export function Hero() {
           >
             {t('hero.tagline')}
           </p>
+
+          <p
+            className="text-foreground/50 text-xs font-light mt-2 opacity-0 animate-fade-up"
+            style={{ animationDelay: '0.95s' }}
+          >
+            {t('hero.locations')}
+          </p>
         </div>
       </div>
     </section>
