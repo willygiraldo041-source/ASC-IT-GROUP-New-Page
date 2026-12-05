@@ -206,6 +206,15 @@ export function Footer({ settings }: FooterProps) {
                     <Phone className="h-4 w-4 text-primary shrink-0" />
                     <span>{office.phone}</span>
                   </a>
+                  {office.email && (
+                    <a
+                      href={`mailto:${office.email}`}
+                      className="mt-1 flex items-center gap-2 hover:text-primary transition-colors"
+                    >
+                      <Mail className="h-4 w-4 text-primary shrink-0" />
+                      <span className="break-all">{office.email}</span>
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

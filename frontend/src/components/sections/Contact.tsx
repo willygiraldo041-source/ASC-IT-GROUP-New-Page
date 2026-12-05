@@ -157,6 +157,15 @@ export function Contact() {
                     <Phone className="h-5 w-5 shrink-0 text-primary" />
                     <span>{office.phone}</span>
                   </a>
+                  {office.email && (
+                    <a
+                      href={`mailto:${office.email}`}
+                      className="flex items-center gap-3 text-foreground/70 transition-colors hover:text-primary"
+                    >
+                      <Mail className="h-5 w-5 shrink-0 text-primary" />
+                      <span className="break-all">{office.email}</span>
+                    </a>
+                  )}
                 </div>
 
                 <a

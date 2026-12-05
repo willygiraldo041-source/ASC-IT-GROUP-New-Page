@@ -94,6 +94,14 @@ export const organizationSchema: OrganizationSchema = {
       email: 'sac@ascitgroup.com',
       areaServed: 'ES',
     },
+    {
+      '@type': 'ContactPoint',
+      telephone: '+34746063131',
+      contactType: 'sales',
+      email: 'comercial.spain@ascitgroup.com',
+      areaServed: 'ES',
+      availableLanguage: ['es', 'en'],
+    },
   ],
   sameAs: [
     'https://www.linkedin.com/company/ascybersecurity/',
