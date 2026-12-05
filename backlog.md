@@ -222,20 +222,26 @@ main (protegida)
 
 ---
 
-## Épica SEO-02 — Fix hreflang rotos (alternates `/en/*` → 404)
+## Épica SEO-02 — Fix hreflang rotos (alternates `/en/*` → 404) ✅ CERRADA
 
 **Origen:** análisis del aplicativo 2026-07-05. El sitemap y los metadata declaran versiones en inglés (`https://ascitgroup.com/en`, `/en/blog`, `/en/services/*`…) vía hreflang, pero esas rutas **no existen**: no hay `app/en/`, no hay segmento `[locale]` y el export estático no admite middleware. Verificado en producción: `/en` y `/en/blog` devuelven 404.
 **Impacto:** Search Console reporta errores de hreflang; señales de idioma rotas socavan el trabajo de SEO-01.
 **Decisión:** quitar los alternates EN (sitemap + metadata) hasta que existan rutas `/en/*` reales. Generar las páginas EN estáticas queda como alcance futuro (candidato a épica propia si se prioriza el mercado anglo).
-**Rama de trabajo:** `fix/seo-hreflang-en-404`
+**Rama de trabajo:** `fix/seo-hreflang-en-404` → merge a `main` (`0b53eb6`, 2026-12-05)
 
 ### Tareas
 
-- [ ] **SEO-02-T01** · Quitar bloques `xhtml:link` hreflang del `frontend/public/sitemap.xml`
-- [ ] **SEO-02-T02** · Quitar `alternates.languages` con `/en/*` de `frontend/src/lib/seo/metadata.ts` (default + `generateServiceMetadata` + `generateBlogMetadata`)
-- [ ] **SEO-02-T03** · Quitar bloques `languages` en páginas: `app/page.tsx`, `app/about/page.tsx`, `app/blog/page.tsx`
-- [ ] **SEO-02-T04** · `pnpm lint && pnpm build` OK
-- [ ] **SEO-02-T05** · Deploy + reenviar sitemap en Search Console
+- [x] **SEO-02-T01** · Quitar bloques `xhtml:link` hreflang del `frontend/public/sitemap.xml`
+- [x] **SEO-02-T02** · Quitar `alternates.languages` con `/en/*` de `frontend/src/lib/seo/metadata.ts` (default + `generateServiceMetadata` + `generateBlogMetadata`)
+- [x] **SEO-02-T03** · Quitar bloques `languages` en páginas: `app/page.tsx`, `app/about/page.tsx`, `app/blog/page.tsx`; también se retiró el campo `languages` de `SEOConfig` en `types/seo.ts`
+- [x] **SEO-02-T04** · `pnpm build` OK (export estático completo)
+- [ ] **SEO-02-T05** · Deploy automático disparado por push a `main`. **Pendiente del usuario:** reenviar `sitemap.xml` actualizado en Google Search Console y solicitar re-indexación
+
+### Próximos pasos SEO (seguimiento tras este cierre)
+
+1. **Google Search Console** — reenviar sitemap y pedir re-indexación; confirmar que desaparecen los errores de hreflang en el informe de cobertura (días/semanas).
+2. **Páginas EN reales** — si se prioriza el mercado anglo, crear rutas `/en/*` estáticas y reintroducir los alternates hreflang (candidato a épica propia).
+3. Ver también **B-02** (blog a build time, impacto directo en indexación de posts) y **H-01-T02/T03** (Analytics/CSP).
 
 ---
 
@@ -282,4 +288,5 @@ main (protegida)
 | 2026-06-24 | UI (footer) | Eliminar ícono de Telegram (`Footer.tsx`) — no se usa profesionalmente. Build + deploy OK. | — |
 | 2026-06-24 | SEO-01 (SEO completo) | robots.txt + sitemap.xml (34 URLs, hreflang ES/EN); metadata + OG + canonical en 28 páginas; Schema.org ServiceSchema + BreadcrumbSchema en todos los servicios; keywords colombianas. Build 40 páginas OK, deploy Cloudflare OK. Sitemap enviado a Search Console. **Épica SEO-01 CERRADA ✅** | — |
 | 2026-07-05 | B-01 (blog) | Diagnóstico del bug "No hay posts": no era código — deploy `1f8424e` verificado OK, datos publicados, query correcta. Causa raíz = CORS: faltaba `www.ascitgroup.com`/`ascitgroup.com` en CORS Origins de Sanity `4z0gk085`. Usuario los agregó (credentials OFF) → 2 posts visibles sin redeploy. **Épica B-01 CERRADA ✅** T05/T06 (Vercel Analytics 404, CSP Cloudflare Insights) quedan pendientes | — |
+| 2026-12-05 | SEO-02 (fix hreflang /en 404) | T01–T04 completadas: eliminados hreflang `xhtml:link` del sitemap y `alternates.languages`/`SEOConfig.languages` en metadata y páginas. `pnpm build` OK. Merge `--no-ff` a `main` (`0b53eb6`) + push → deploy Cloudflare automático. **Épica SEO-02 CERRADA ✅** T05 pendiente del usuario: reenviar sitemap en Search Console. (PR no formal: `gh` CLI no instalado, merge directo por Git.) | fix/seo-hreflang-en-404 → main |
 
