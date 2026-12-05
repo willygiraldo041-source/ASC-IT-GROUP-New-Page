@@ -209,10 +209,14 @@ export function Footer({ settings }: FooterProps) {
                   {office.email && (
                     <a
                       href={`mailto:${office.email}`}
-                      className="mt-1 flex items-center gap-2 hover:text-primary transition-colors"
+                      className="mt-1 flex items-start gap-2 hover:text-primary transition-colors"
                     >
-                      <Mail className="h-4 w-4 text-primary shrink-0" />
-                      <span className="break-all">{office.email}</span>
+                      <Mail className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                      <span>
+                        <span className="whitespace-nowrap">{office.email.split('@')[0]}@</span>
+                        <wbr />
+                        <span className="whitespace-nowrap">{office.email.split('@')[1]}</span>
+                      </span>
                     </a>
                   )}
                 </li>

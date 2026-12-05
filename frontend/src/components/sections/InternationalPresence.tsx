@@ -59,10 +59,14 @@ export function InternationalPresence() {
                 {office.email && (
                   <a
                     href={`mailto:${office.email}`}
-                    className="flex items-center gap-3 text-foreground/70 transition-colors hover:text-primary"
+                    className="flex items-start gap-3 text-foreground/70 transition-colors hover:text-primary"
                   >
-                    <Mail className="h-5 w-5 shrink-0 text-primary" />
-                    <span className="break-all">{office.email}</span>
+                    <Mail className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                    <span>
+                      <span className="whitespace-nowrap">{office.email.split('@')[0]}@</span>
+                      <wbr />
+                      <span className="whitespace-nowrap">{office.email.split('@')[1]}</span>
+                    </span>
                   </a>
                 )}
               </div>
