@@ -17,11 +17,6 @@ export const metadata: Metadata = genMetadata({
     'Bogotá ciberseguridad',
   ],
   canonical: `${SITE_URL}/about`,
-  languages: {
-    'es': `${SITE_URL}/about`,
-    'en': `${SITE_URL}/en/about`,
-    'x-default': `${SITE_URL}/about`,
-  },
   openGraph: {
     type: 'website',
     title: 'Quiénes Somos | ASC IT GROUP — Empresa de Ciberseguridad Colombia',

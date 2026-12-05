@@ -17,11 +17,6 @@ export const metadata: Metadata = genMetadata({
     'DevSecOps Colombia blog',
   ],
   canonical: `${SITE_URL}/blog`,
-  languages: {
-    'es': `${SITE_URL}/blog`,
-    'en': `${SITE_URL}/en/blog`,
-    'x-default': `${SITE_URL}/blog`,
-  },
   openGraph: {
     type: 'website',
     title: 'Blog de Ciberseguridad | ASC IT GROUP',
